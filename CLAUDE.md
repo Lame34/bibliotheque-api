@@ -125,6 +125,7 @@ Tu dois créer et maintenir à jour les fichiers suivants :
 - Faire des commits réguliers avec des messages clairs en français
 - Format des commits : "type: description" (ex: "feat: ajout endpoint création livre")
 - Types : feat (fonctionnalité), fix (correction), docs (documentation), refactor (refactorisation)
+- Ne pas mentionner claude ni claude.md dans les commit
 
 ### Code
 - Respecter les conventions Symfony

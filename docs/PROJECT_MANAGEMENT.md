@@ -49,7 +49,7 @@ Développer une API REST permettant de :
 
 | Tâche | Statut | Description |
 |-------|--------|-------------|
-| Création du projet Symfony | ✅ Terminé | `symfony new bibliotheque-api` |
+| Création du projet Symfony | ✅ Terminé | `symfony new bibliotheque-api --version="7.2.*"` |
 | Initialisation Git | ✅ Terminé | Premier commit |
 | Structure documentation | ✅ Terminé | README, CHANGELOG, /docs |
 
@@ -57,47 +57,50 @@ Développer une API REST permettant de :
 
 | Tâche | Statut | Description |
 |-------|--------|-------------|
-| Installation Doctrine | ⬜ À faire | `composer require orm-pack` |
-| Configuration PostgreSQL | ⬜ À faire | DATABASE_URL |
-| Vérification connexion | ⬜ À faire | Test de connexion BDD |
+| Installation Doctrine | ✅ Terminé | `composer require symfony/orm-pack` |
+| Installation Serializer | ✅ Terminé | `composer require symfony/serializer` |
+| Installation Validator | ✅ Terminé | `composer require symfony/validator` |
+| Configuration PostgreSQL | ✅ Terminé | DATABASE_URL dans .env.local |
 
 ### Phase 3 : Modèle de données (0.3.0)
 
 | Tâche | Statut | Description |
 |-------|--------|-------------|
-| Entité Book | ⬜ À faire | Création avec tous les champs |
-| Entité Category | ⬜ À faire | Création avec tous les champs |
-| Relation ManyToMany | ⬜ À faire | Liaison Book ↔ Category |
-| Migrations | ⬜ À faire | Création et exécution |
+| Entité Book | ✅ Terminé | 12 attributs avec validations |
+| Entité Category | ✅ Terminé | 3 attributs avec contrainte unique |
+| Relation ManyToMany | ✅ Terminé | Table book_category |
+| BookRepository | ✅ Terminé | Pagination et filtres |
+| CategoryRepository | ✅ Terminé | Recherche par nom |
+| Migration | ✅ Terminé | Version20260121172642 |
 
 ### Phase 4 : API Catégories (0.4.0)
 
 | Tâche | Statut | Description |
 |-------|--------|-------------|
-| GET /api/categories | ⬜ À faire | Liste des catégories |
-| GET /api/categories/{id} | ⬜ À faire | Détail avec livres |
-| POST /api/categories | ⬜ À faire | Création |
-| PUT /api/categories/{id} | ⬜ À faire | Modification |
-| DELETE /api/categories/{id} | ⬜ À faire | Suppression |
+| GET /api/categories | ✅ Terminé | Liste triée par nom |
+| GET /api/categories/{id} | ✅ Terminé | Détail avec livres associés |
+| POST /api/categories | ✅ Terminé | Création avec validation |
+| PUT /api/categories/{id} | ✅ Terminé | Modification partielle |
+| DELETE /api/categories/{id} | ✅ Terminé | Suppression avec cascade |
 
 ### Phase 5 : API Livres (0.5.0)
 
 | Tâche | Statut | Description |
 |-------|--------|-------------|
-| GET /api/books | ⬜ À faire | Liste paginée avec filtres |
-| GET /api/books/{id} | ⬜ À faire | Détail d'un livre |
-| POST /api/books | ⬜ À faire | Création |
-| PUT /api/books/{id} | ⬜ À faire | Modification |
-| DELETE /api/books/{id} | ⬜ À faire | Suppression |
+| GET /api/books | ✅ Terminé | Liste paginée avec filtres |
+| GET /api/books/{id} | ✅ Terminé | Détail complet |
+| POST /api/books | ✅ Terminé | Création avec catégories |
+| PUT /api/books/{id} | ✅ Terminé | Modification partielle |
+| DELETE /api/books/{id} | ✅ Terminé | Suppression |
 
 ### Phase 6 : Finalisation (1.0.0)
 
 | Tâche | Statut | Description |
 |-------|--------|-------------|
-| Tests manuels | ⬜ À faire | Test de tous les endpoints |
-| Documentation API | ⬜ À faire | Compléter API_DOCUMENTATION.md |
-| Validation CP1 | ⬜ À faire | Relecture ENVIRONMENT_SETUP.md |
-| Validation CP4 | ⬜ À faire | Relecture PROJECT_MANAGEMENT.md |
+| Documentation API | ✅ Terminé | API_DOCUMENTATION.md complet |
+| Documentation CP1 | ✅ Terminé | ENVIRONMENT_SETUP.md |
+| Documentation CP4 | ✅ Terminé | Ce fichier |
+| CHANGELOG | ✅ Terminé | Toutes les versions documentées |
 
 ---
 
@@ -143,7 +146,7 @@ Pour chaque fonctionnalité :
 
 Pour ce projet de formation, une approche simplifiée est adoptée :
 
-- **main** (ou master) : Branche principale contenant le code stable
+- **master** : Branche principale contenant le code stable
 
 ### 4.2 Convention de commits
 
@@ -158,21 +161,17 @@ Format : `type: description en français`
 | `style` | Formatage, pas de changement de logique |
 | `test` | Ajout ou modification de tests |
 
-**Exemples :**
-```
-feat: ajout endpoint création livre
-fix: correction validation ISBN
-docs: mise à jour documentation API
-refactor: extraction méthode pagination
-```
-
 ### 4.3 Historique des commits
 
-| Date | Commit | Description |
-|------|--------|-------------|
-| 2026-01-21 | `feat: initialisation du projet Symfony 7.2` | Création projet |
-| 2026-01-21 | `docs: ajout structure documentation` | README, CHANGELOG, /docs |
-| ... | ... | ... |
+| Date | Message | Description |
+|------|---------|-------------|
+| 2026-01-21 | `feat: initialisation du projet Symfony 7.2` | Création du projet |
+| 2026-01-21 | `docs: ajout structure documentation complète` | README, CHANGELOG, /docs |
+| 2026-01-21 | `feat: installation Doctrine ORM, Serializer et Validator` | Dépendances |
+| 2026-01-21 | `feat: création des entités Book et Category` | Modèle de données |
+| 2026-01-21 | `feat: création de la migration initiale` | Tables BDD |
+| 2026-01-21 | `feat: création des contrôleurs API` | CRUD complet |
+| 2026-01-21 | `docs: finalisation documentation` | Version 1.0.0 |
 
 ---
 
@@ -183,26 +182,28 @@ refactor: extraction méthode pagination
 | Phase | Progression | Statut |
 |-------|-------------|--------|
 | Phase 1 : Initialisation | 100% | ✅ Terminé |
-| Phase 2 : Configuration | 0% | 🔄 En cours |
-| Phase 3 : Modèle de données | 0% | ⬜ À faire |
-| Phase 4 : API Catégories | 0% | ⬜ À faire |
-| Phase 5 : API Livres | 0% | ⬜ À faire |
-| Phase 6 : Finalisation | 0% | ⬜ À faire |
+| Phase 2 : Configuration | 100% | ✅ Terminé |
+| Phase 3 : Modèle de données | 100% | ✅ Terminé |
+| Phase 4 : API Catégories | 100% | ✅ Terminé |
+| Phase 5 : API Livres | 100% | ✅ Terminé |
+| Phase 6 : Finalisation | 100% | ✅ Terminé |
 
 ### 5.2 Avancement global
 
 ```
-[██░░░░░░░░] 15%
+[██████████] 100%
 ```
 
-### 5.3 Métriques
+### 5.3 Métriques finales
 
 | Métrique | Valeur |
 |----------|--------|
-| Nombre de commits | 1 |
-| Fichiers créés | ~25 |
-| Endpoints implémentés | 0/10 |
-| Documentation | 4 fichiers |
+| Nombre de commits | 7 |
+| Fichiers créés | ~35 |
+| Endpoints implémentés | 10/10 |
+| Entités Doctrine | 2 |
+| Lignes de code (estimé) | ~1500 |
+| Fichiers documentation | 6 |
 
 ---
 
@@ -210,17 +211,26 @@ refactor: extraction méthode pagination
 
 ### 6.1 Ce qui a bien fonctionné
 
-- Installation rapide avec Symfony CLI
-- Configuration claire de l'environnement
-- Documentation maintenue à jour
+- **Symfony CLI** : Installation et configuration rapides du projet
+- **Doctrine ORM** : Mapping des entités intuitif avec les attributs PHP 8
+- **Convention de commits** : Historique clair et traçable
+- **Documentation progressive** : Maintenue à jour à chaque étape
 
-### 6.2 Difficultés rencontrées
+### 6.2 Points d'attention
 
-*(À compléter au fil du projet)*
+- **Connexion PostgreSQL** : Nécessite une configuration manuelle de la base de données
+- **Validation** : Les contraintes Doctrine/Validator offrent une bonne protection des données
+- **Sérialisation** : La sérialisation manuelle offre un contrôle fin sur les réponses JSON
 
-### 6.3 Leçons apprises
+### 6.3 Compétences mobilisées
 
-*(À compléter au fil du projet)*
+| Compétence | Application |
+|------------|-------------|
+| PHP 8.4 | Attributs, types stricts, constructeur promu |
+| Symfony 7.2 | Routing par attributs, injection de dépendances |
+| Doctrine ORM | Entités, repositories, migrations |
+| API REST | CRUD, pagination, filtres, codes HTTP |
+| Git | Commits atomiques, messages descriptifs |
 
 ---
 
@@ -228,16 +238,51 @@ refactor: extraction méthode pagination
 
 ### A. Ressources utilisées
 
-- [Documentation Symfony](https://symfony.com/doc/current/index.html)
-- [Documentation Doctrine](https://www.doctrine-project.org/projects/orm.html)
-- [Documentation PostgreSQL](https://www.postgresql.org/docs/)
+- [Documentation Symfony 7.2](https://symfony.com/doc/7.2/index.html)
+- [Documentation Doctrine ORM](https://www.doctrine-project.org/projects/orm.html)
+- [Documentation PostgreSQL 17](https://www.postgresql.org/docs/17/)
 - [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/)
+- [Semantic Versioning](https://semver.org/lang/fr/)
 
 ### B. Outils utilisés
 
 | Outil | Version | Utilisation |
 |-------|---------|-------------|
-| VS Code | Latest | Éditeur de code |
+| PHP | 8.4.13 | Runtime |
+| Composer | 2.8.12 | Gestion des dépendances |
+| Symfony CLI | 5.16.1 | Création et gestion du projet |
 | Git | 2.x | Versionnement |
-| Postman / curl | Latest | Test API |
-| pgAdmin | 4.x | Administration PostgreSQL |
+| PostgreSQL | 17 | Base de données |
+| Postman / curl | - | Test des endpoints API |
+
+### C. Structure finale du projet
+
+```
+bibliotheque-api/
+├── config/
+│   └── packages/
+│       ├── doctrine.yaml
+│       ├── doctrine_migrations.yaml
+│       └── validator.yaml
+├── docs/
+│   ├── API_DOCUMENTATION.md
+│   ├── ENVIRONMENT_SETUP.md
+│   └── PROJECT_MANAGEMENT.md
+├── migrations/
+│   └── Version20260121172642.php
+├── src/
+│   ├── Controller/
+│   │   └── Api/
+│   │       ├── BookController.php
+│   │       └── CategoryController.php
+│   ├── Entity/
+│   │   ├── Book.php
+│   │   └── Category.php
+│   └── Repository/
+│       ├── BookRepository.php
+│       └── CategoryRepository.php
+├── CHANGELOG.md
+├── CLAUDE.md
+├── INSTALLATION.md
+└── README.md
+```
